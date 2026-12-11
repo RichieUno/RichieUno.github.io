@@ -86,8 +86,10 @@ a:hover {
 .intro {
     position: relative;
     z-index: 1;
-    padding: 22vh 16px 0;
+    padding: clamp(64px, 10vh, 140px) 16px 12px;
     text-align: center;
+    /* the top ~5.5 % (of the width) of the landscape drawing is empty sky: let the text overlap it */
+    margin-bottom: calc(-0.055 * max(100vw, 1100px));
 }
 
 .avatar {
@@ -115,13 +117,30 @@ a:hover {
     letter-spacing: 0.03em;
 }
 
+.intro .intro-about {
+    max-width: 640px;
+    margin: 22px auto 0;
+}
+
+.intro .intro-about p {
+    margin: 0 0 10px;
+    font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+}
+
 /* ── landscape ── */
 
+/* the landing page stacks intro and landscape: the landscape sits at the bottom of the screen,
+   and on short screens it is pushed below the text instead of overlapping it */
+.home {
+    display: flex;
+    flex-direction: column;
+}
+
 .landscape-wrap {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: relative;
+    margin-top: auto;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;

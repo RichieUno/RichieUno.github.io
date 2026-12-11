@@ -10,6 +10,11 @@ export default function Home() {
                 <img className="avatar" src={profile.photo} alt={profile.name} />
                 <h1>{profile.name}</h1>
                 <p>{profile.tagline}</p>
+                <div className="intro-about">
+                    {profile.about.map((para) => (
+                        <p key={para}>{para}</p>
+                    ))}
+                </div>
             </section>
             <Landscape />
         </main>

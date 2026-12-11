@@ -5,6 +5,7 @@ import Home from "@/pages/Home";
 import Projects from "@/pages/Projects";
 import CV from "@/pages/CV";
 import NotFound from "@/pages/NotFound";
+import Debug from "@/pages/Debug";
 
 function Layout() {
     return (
@@ -23,6 +24,7 @@ export default function App() {
                     <Route index element={<Home />} />
                     <Route path="projects" element={<Projects />} />
                     <Route path="cv" element={<CV />} />
+                    {import.meta.env.DEV && <Route path="debug/:id" element={<Debug />} />}
                     <Route path="*" element={<NotFound />} />
                 </Route>
             </Routes>

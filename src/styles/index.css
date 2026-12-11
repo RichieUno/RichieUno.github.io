@@ -138,84 +138,112 @@ a:hover {
     height: auto;
 }
 
-.landscape .far {
-    fill: var(--silhouette-far);
-}
-
-.landscape .near,
-.landscape .building {
-    fill: var(--silhouette);
-}
-
-.landscape .far,
-.landscape .near,
-.landscape .building {
-    stroke: var(--line);
-    stroke-width: 0.6;
-    stroke-linejoin: round;
-}
-
-.landscape .near {
-    stroke: none;
-}
-
-.landscape .snow,
-.landscape .detail {
+.landscape .snow {
     fill: none;
-    stroke: rgba(210, 225, 250, 0.45);
-    stroke-width: 0.8;
-}
-
-.landscape .window {
-    fill: rgba(255, 220, 160, 0.35);
+    stroke: rgba(215, 228, 250, 0.4);
+    stroke-width: 0.9;
 }
 
 .landscape .lake {
-    fill: #496ea8;
-    opacity: 0.8;
+    fill: #4a6ea8;
+    opacity: 0.75;
 }
 
 .landscape .river {
+    fill: url(#water);
+    opacity: 0.8;
+}
+
+.landscape .tributary {
+    opacity: 0.6;
+}
+
+.landscape .river-shimmer {
     fill: none;
-    stroke: url(#water);
+    stroke: rgba(205, 222, 250, 0.22);
+    stroke-width: 0.45;
+    stroke-dasharray: 1.5 13 4 19 2 11 6 23;
     stroke-linecap: round;
-    opacity: 0.85;
+}
+
+.landscape .bridge-small line {
+    stroke: #0d1936;
+    stroke-width: 2.8;
+    stroke-linecap: butt;
+}
+
+.landscape .bridge-small .bridge-small-top {
+    stroke: rgba(180, 204, 242, 0.45);
+    stroke-width: 0.4;
+}
+
+.landscape .barge {
+    fill: #0b1530;
+}
+
+.landscape .barge-light {
+    fill: #ffd9a0;
+    opacity: 0.8;
 }
 
 .landscape .wave {
-    stroke: rgba(200, 220, 250, 0.18);
+    stroke: rgba(200, 220, 250, 0.14);
     stroke-width: 0.8;
 }
 
-.landscape .sign {
-    font: 600 3.4px var(--font);
-    letter-spacing: 0.1px;
-    fill: rgba(200, 220, 250, 0.55);
+.landscape .lights {
+    fill: #ffd9a0;
 }
 
-.landscape .bayer circle {
+/*
+ * Shared building palette. Landmarks seen slightly from above, lit by the afterglow
+ * in the west (right): roofs catch the most light, left-facing sides are in shade.
+ */
+.landscape .b-wall { fill: #1a2f5a; }
+.landscape .b-roof { fill: #2a4475; }
+.landscape .b-shade { fill: #111f42; }
+.landscape .b-dark { fill: #0b1530; }
+.landscape .b-line {
     fill: none;
-    stroke: #d6e6ff;
+    stroke: rgba(180, 204, 242, 0.45);
+    stroke-width: 0.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.landscape .b-line-strong {
+    fill: none;
+    stroke: rgba(200, 220, 250, 0.7);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.landscape .b-win { fill: rgba(255, 212, 150, 0.6); }
+.landscape .b-glow { fill: none; stroke: #dce9ff; stroke-width: 1; }
+.landscape .b-glow-text { font: 700 4.6px var(--font); fill: #dce9ff; }
+.landscape .b-sign { font: 600 3.4px var(--font); fill: rgba(200, 220, 250, 0.6); }
+
+/* accents: muted, used sparingly */
+.landscape .acc-copper { fill: #2d5a5a; }
+.landscape .acc-stone { fill: #3b4a6e; }
+/* warm sandstone at dusk (Stanford) */
+.landscape .acc-sand { fill: #6b5d4b; }
+.landscape .acc-sand-shade { fill: #4a4038; }
+.landscape .acc-sand-light { fill: #7f6f58; }
+.landscape .acc-tile { fill: #5f3540; }
+.landscape .acc-gold { fill: #8e7a4e; }
+.landscape .acc-trumpf { fill: #3d6fd6; }
+.landscape .acc-orange { fill: #a95a42; }
+.landscape .b-beacon { fill: #ff5a48; }
+.landscape .acc-orange-line {
+    fill: none;
+    stroke: #a95a42;
     stroke-width: 1;
+    stroke-linecap: round;
 }
-
-.landscape .bayer text {
-    font: 700 4.6px var(--font);
-    letter-spacing: 0.25px;
-    fill: #d6e6ff;
-}
-
-.landscape .bridge {
-    stroke: #b4593f;
-    fill: #b4593f;
-    stroke-width: 0.9;
-    opacity: 0.85;
-}
-
 .landscape .palm {
     fill: none;
-    stroke: var(--silhouette);
-    stroke-width: 1.6;
+    stroke: #182a52;
+    stroke-width: 1.4;
     stroke-linecap: round;
 }
 
@@ -401,6 +429,24 @@ a:hover {
     border: 1px solid var(--line);
     border-radius: 12px;
     background: #fff;
+}
+
+/* /#/debug/<place>: one region, zoomed (dev only) */
+.landscape-debug {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.landscape-debug .landscape {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.debug .region-label {
+    opacity: 0.6;
 }
 
 @media (max-width: 640px) {

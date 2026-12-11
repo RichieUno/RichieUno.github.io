@@ -5,6 +5,7 @@ import Zurich from "@/components/landmarks/Zurich";
 import Stuttgart from "@/components/landmarks/Stuttgart";
 import Cologne from "@/components/landmarks/Cologne";
 import Aachen from "@/components/landmarks/Aachen";
+import Korea from "@/components/landmarks/Korea";
 import SanFrancisco from "@/components/landmarks/SanFrancisco";
 
 /*
@@ -26,13 +27,23 @@ export const VH = 480;
  */
 const OFFSET: Record<PlaceId, [number, number]> = {
     zurich: [-29, -12],
-    stuttgart: [-80, 14],
-    cologne: [-52, 4],
-    aachen: [0, -16],
-    sf: [0, 0],
+    stuttgart: [-80, 22],
+    cologne: [-52, -22],
+    aachen: [0, 14],
+    korea: [0, 0],
+    sf: [0, 10],
 };
 
-const shift = (id: PlaceId) => `translate(${OFFSET[id][0]} ${OFFSET[id][1]})`;
+// Optional scale per place, applied around an anchor point (home coordinates).
+const SCALE: Partial<Record<PlaceId, { s: number; cx: number; cy: number }>> = {
+    korea: { s: 1.6, cx: 1115, cy: 176 }, // far away, but big enough to recognise the buildings
+};
+
+const shift = (id: PlaceId) => {
+    const t = `translate(${OFFSET[id][0]} ${OFFSET[id][1]})`;
+    const sc = SCALE[id];
+    return sc ? `${t} translate(${sc.cx} ${sc.cy}) scale(${sc.s}) translate(${-sc.cx} ${-sc.cy})` : t;
+};
 
 // Zoomed views (in home coordinates) used by the /debug/:id route while drawing landmarks.
 const FOCUS_HOME: Record<PlaceId, [number, number, number, number]> = {
@@ -40,6 +51,7 @@ const FOCUS_HOME: Record<PlaceId, [number, number, number, number]> = {
     stuttgart: [380, 170, 260, 208],
     cologne: [620, 170, 260, 208],
     aachen: [860, 200, 220, 176],
+    korea: [1000, 60, 230, 184],
     sf: [1200, 160, 400, 320],
 };
 
@@ -48,8 +60,8 @@ const focusBox = (id: PlaceId) => {
     return `${x + OFFSET[id][0]} ${y + OFFSET[id][1]} ${w} ${h}`;
 };
 
-// Rolling hills along the horizon over land; flat over the open sea (x ≈ 990–1450).
-const SEA_FROM = 990;
+// Rolling hills along the horizon over land; flat over the open sea (x ≈ 880–1450).
+const SEA_FROM = 880;
 const SEA_TO = 1450;
 
 function hillHeight(x: number) {
@@ -109,14 +121,14 @@ function centerline(segs: Seg[], dy = 0) {
 // The Rhine, from the end of Lake Zurich to the Atlantic (scene coordinates).
 const RHINE: Seg[] = [
     [[57, 322], [100, 338], [160, 346], [220, 342]],
-    [[220, 342], [270, 338], [300, 326], [335, 330]],
-    [[335, 330], [380, 336], [400, 362], [455, 362]],
-    [[455, 362], [505, 362], [530, 346], [575, 350]],
-    [[575, 350], [600, 362], [625, 374], [680, 374]],
-    [[680, 374], [735, 374], [770, 360], [820, 362]],
-    [[820, 362], [860, 364], [870, 338], [915, 334]],
-    [[915, 334], [960, 330], [1000, 342], [1050, 340]],
-    [[1050, 340], [1080, 339], [1100, 336], [1128, 334]],
+    [[220, 342], [262, 338], [292, 326], [325, 330]],
+    [[325, 330], [358, 334], [390, 370], [455, 370]],
+    [[455, 370], [505, 370], [530, 350], [575, 350]],
+    [[575, 350], [600, 348], [625, 336], [680, 336]],
+    [[680, 336], [735, 336], [770, 332], [820, 340]],
+    [[820, 340], [860, 346], [866, 358], [912, 358]],
+    [[912, 358], [956, 358], [1000, 364], [1050, 360]],
+    [[1050, 360], [1084, 357], [1110, 350], [1129, 343]],
 ];
 const rhineWidth = (s: number) => 1.1 + 2.9 * s ** 1.25;
 const RIVER = ribbon(RHINE, rhineWidth);
@@ -134,7 +146,7 @@ const TRIBUTARIES = [
     ribbon(
         [
             [[812, 480], [826, 450], [796, 428], [818, 404]],
-            [[818, 404], [836, 384], [826, 372], [838, 362]],
+            [[818, 404], [834, 382], [826, 362], [838, 346]],
         ],
         (s) => 1.1 - 0.55 * s
     ),
@@ -316,10 +328,10 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                 {/* ── the Atlantic, widening towards the viewer ── */}
                 <path
                     fill="url(#sea)"
-                    d={`M990,${H} L1450,${H} C1430,176 1396,210 1402,258 C1406,296 1382,330 1396,370 C1408,410 1420,450 1430,${VH} L1060,${VH} C1092,430 1120,380 1124,334 C1128,290 1070,220 1040,190 C1020,172 1000,160 990,${H} Z`}
+                    d={`M880,${H} L1450,${H} C1430,176 1396,210 1402,258 C1406,296 1382,330 1396,370 C1408,410 1420,450 1430,${VH} L1060,${VH} C1092,430 1124,390 1128,344 C1132,300 1110,262 1072,244 C1020,222 930,188 880,${H} Z`}
                 />
-                {[168, 186, 210, 240, 280, 330, 390, 450].map((y, i) => (
-                    <line key={y} className="wave" x1={1090 + i * 10} x2={1340 - i * 2} y1={y} y2={y} />
+                {[160, 192, 214, 240, 280, 330, 390, 450].map((y, i) => (
+                    <line key={y} className="wave" x1={[940, 1000, 1060, 1110, 1130, 1140, 1150, 1160][i]} x2={1340 - i * 2} y1={y} y2={y} />
                 ))}
 
                 {/* ── Lake Zurich, running from the mountains towards the viewer ── */}
@@ -366,6 +378,9 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                 </Region>
                 <Region id="aachen" hit={{ x: 870, y: 210, w: 200, h: 140 }} label={{ x: 970, y: 226 }}>
                     <Aachen />
+                </Region>
+                <Region id="korea" hit={{ x: 1060, y: 110, w: 110, h: 70 }} label={{ x: 1115, y: 108 }}>
+                    <Korea />
                 </Region>
                 <Region id="sf" hit={{ x: 1210, y: 170, w: 390, h: 200 }} label={{ x: 1440, y: 190 }}>
                     <SanFrancisco />

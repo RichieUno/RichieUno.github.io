@@ -18,7 +18,7 @@ const range = (from: number, to: number, step: number) => {
 const CX = 233;
 const BASE = 303; // top of the Polyterrasse, where the building stands
 // wing windows (both wings), skipping the pavilions and central block
-const wingXs = [...range(184.5, 210, 3.2), ...range(256, 281.5, 3.2)];
+const wingXs = [...range(184.4, 214, 2.7), ...range(252, 281.7, 2.7)];
 
 export default function Zurich() {
     return (
@@ -56,64 +56,56 @@ export default function Zurich() {
             <rect className="b-dark" x={CX - 7} y={BASE + 1} width="14" height="8" />
             <path className="b-line" d={strokes(range(CX - 6, CX + 6, 2), BASE + 1.5, 7)} />
 
-            {/* wings: hipped roofs (lit planes from above) and long facades */}
-            <path className="b-roof" d="M176,288 L179,284.5 L287,284.5 L290,288 Z" />
-            <rect className="b-wall" x="176" y="288" width="114" height="11.5" />
-            <path className="b-line" d="M176,291.6h114M176,295.6h114" />
-            <path className="b-line" d={strokes(wingXs, 288.8, 2.2)} />
-            <path className="b-line" d={strokes(wingXs, 292.6, 2.4)} />
-            <path className="b-line" d={strokes(wingXs, 296.4, 2.4)} />
+            {/* ── long wings: four storeys, dark low-pitched slate roof, arched ground floor ── */}
+            <path className="b-shade" d="M181,281.6 L183,279 L283,279 L285,281.6 Z" />
+            <rect className="b-wall" x="181" y="281.6" width="104" height="17.9" />
+            <path className="b-line-strong" d="M181,282h104" />
+            <path className="b-line" d="M181,286.4h104M181,290.4h104M181,294.4h104" />
+            <path className="b-dark" opacity="0.85" d={wingXs.map((x) => `M${x - 0.5},283h1v2h-1ZM${x - 0.5},287.1h1v2.4h-1ZM${x - 0.5},291.1h1v2.4h-1Z`).join("")} />
+            <rect className="acc-stone" x="181" y="294.4" width="104" height="5.1" />
+            <path className="b-dark" d={wingXs.map((x) => `M${x - 0.55},299v-2.4a0.55,0.55 0 0 1 1.1,0v2.4Z`).join("")} />
 
-            {/* end pavilions, projecting slightly with their own hipped roofs */}
+            {/* ── corner pavilions: a touch taller, own hipped roofs, rusticated corners ── */}
             {[170, 284].map((x) => (
                 <g key={x}>
-                    <path className="b-roof" d={`M${x},287 L${x + 2.5},283.5 L${x + 9.5},283.5 L${x + 12},287 Z`} />
-                    <rect className="b-shade" x={x - 1.2} y="287.6" width="1.2" height="11.9" />
-                    <rect className="b-wall" x={x} y="287" width="12" height="12.5" />
-                    <path className="b-line" d={`M${x},291.4h12M${x},295.4h12`} />
-                    <path className="b-line" d={strokes([x + 3, x + 6, x + 9], 288.2, 2.4) + strokes([x + 3, x + 6, x + 9], 292.4, 2.4)} />
-                    <rect className="b-dark" x={x + 4.6} y="296" width="2.8" height="3.5" />
+                    <path className="b-shade" d={`M${x - 0.4},280.4 L${x + 2},277.6 L${x + 10},277.6 L${x + 12.4},280.4 Z`} />
+                    <rect className="b-shade" x={x - 1.2} y="281" width="1.2" height="18.5" />
+                    <rect className="b-wall" x={x} y="280.4" width="12" height="19.1" />
+                    <path className="b-line-strong" d={`M${x},280.8h12`} />
+                    <path className="b-line" d={`M${x},285.6h12M${x},290h12M${x},294.4h12M${x + 0.7},281v13.4M${x + 11.3},281v13.4`} />
+                    <path className="b-dark" opacity="0.85" d={[x + 3.2, x + 6, x + 8.8].map((wx) => `M${wx - 0.5},282h1v2.5h-1ZM${wx - 0.5},286.5h1v2.5h-1ZM${wx - 0.5},290.9h1v2.5h-1Z`).join("")} />
+                    <rect className="acc-stone" x={x} y="294.4" width="12" height="5.1" />
+                    <path className="b-dark" d={[x + 3.2, x + 6, x + 8.8].map((wx) => `M${wx - 0.55},299v-2.6a0.55,0.55 0 0 1 1.1,0v2.6Z`).join("")} />
                 </g>
             ))}
 
-            {/* central block: wide projecting front with giant pilasters, attic above */}
-            <path className="b-roof" d={`M${CX - 20},283 L${CX - 17},280.5 L${CX + 17},280.5 L${CX + 20},283 Z`} />
-            <rect className="b-shade" x={CX - 21.5} y="283.6" width="1.5" height="15.9" />
-            <rect className="b-wall" x={CX - 20} y="283" width="40" height="16.5" />
-            <path className="b-line" d={`M${CX - 20},284.4h40M${CX - 20},293.8h40`} />
-            <path className="b-line" d={strokes([CX - 17, CX - 14, CX + 14, CX + 17], 286.4, 6.2)} />
-            {/* rounded centre: a shallow half-cylinder whose top reads as an arc from above */}
-            <path className="b-roof" d={`M${CX - 11},284 Q${CX},288.6 ${CX + 11},284 L${CX + 11},283 Q${CX},280.6 ${CX - 11},283 Z`} />
-            <path className="acc-stone" d={`M${CX - 11},284 Q${CX},288.6 ${CX + 11},284 V299.5 H${CX - 11} Z`} />
-            <path className="b-line-strong" d={`M${CX - 11},284 Q${CX},288.6 ${CX + 11},284`} />
-            {/* colonnade: columns follow the curve, shorter towards the middle where the arc dips */}
-            <path className="b-dark" d={`M${CX - 9},294.5 Q${CX},297 ${CX + 9},294.5 V299.5 H${CX - 9} Z`} />
-            <path
-                className="b-line"
-                d={[-9, -6, -3, 0, 3, 6, 9]
-                    .map((dx) => {
-                        const top = 285.2 + 3.4 * (1 - (dx / 11) ** 2);
-                        return `M${CX + dx},${top.toFixed(2)}V294.6`;
-                    })
-                    .join("")}
-            />
-            <rect className="b-win" x={CX - 1} y="296.2" width="2" height="2.6" />
-
-            {/* drum with paired pilasters, shallow copper dome, lantern */}
-            <rect className="b-shade" x={CX - 11} y="273.5" width="2" height="7.5" />
-            <rect className="b-wall" x={CX - 9} y="273.5" width="20" height="7.5" />
-            <path className="b-line" d={strokes([CX - 6.5, CX - 3, CX + 3, CX + 6.5], 274.5, 5.6)} />
-            <path className="b-line" d={`M${CX - 11},273.8h22`} />
-            <rect className="b-dark" x={CX - 1} y="275" width="2" height="4" />
-            <path className="acc-copper" d={`M${CX - 12},273.8 C${CX - 11.5},268.2 ${CX - 5.5},266 ${CX},266 C${CX + 5.5},266 ${CX + 11.5},268.2 ${CX + 12},273.8 Z`} />
-            <path className="b-line" d={`M${CX - 4.5},266.6 Q${CX - 6.5},270 ${CX - 6.8},273.6M${CX + 4.5},266.6 Q${CX + 6.5},270 ${CX + 6.8},273.6M${CX},266.1V273.6`} />
-            <rect className="b-wall" x={CX - 1.6} y="263.6" width="3.2" height="2.6" />
-            <path className="acc-copper" d={`M${CX - 2},263.8 Q${CX},262.2 ${CX + 2},263.8 Z`} />
+            {/* ── central risalit: tall block, flat attic, giant columns, three arched windows over three arched doors ── */}
+            <rect className="b-shade" x={CX - 17.4} y="274.4" width="1.4" height="25.1" />
+            <rect className="b-wall" x={CX - 16} y="274" width="32" height="25.5" />
+            {/* attic + heavy cornice */}
+            <rect className="b-roof" x={CX - 16.6} y="272.6" width="33.2" height="1.4" />
+            <path className="b-line-strong" d={`M${CX - 16.6},274h33.2M${CX - 16},277.4h32`} />
+            <path className="b-line" d={`M${CX - 16},276.2h32M${CX - 16},288.6h32M${CX - 16},294.4h32`} />
+            {/* giant columns across the upper storeys */}
+            <path className="b-line" d={strokes([CX - 14, CX - 10.5, CX - 7, CX - 3.5, CX + 3.5, CX + 7, CX + 10.5, CX + 14], 277.6, 10.8)} />
+            <path className="b-line" opacity="0.6" d={strokes([CX - 15.2, CX + 15.2], 274.2, 25.2)} />
+            {/* three tall arched windows of the piano nobile */}
+            <path className="b-dark" d={[CX - 5.25, CX, CX + 5.25].map((wx) => `M${wx - 1.1},285.6v-4a1.1,1.1 0 0 1 2.2,0v4Z`).join("")} />
+            <path className="b-win" opacity="0.7" d={`M${CX - 1.1},285.6v-4a1.1,1.1 0 0 1 2.2,0v4Z`} />
+            <path className="b-dark" opacity="0.85" d={[CX - 12.2, CX - 8.7, CX + 8.7, CX + 12.2].map((wx) => `M${wx - 0.5},280.6h1v2.6h-1Z`).join("")} />
+            {/* balcony row */}
+            <path className="b-dark" opacity="0.85" d={[CX - 12.2, CX - 8.7, CX - 5.25, CX, CX + 5.25, CX + 8.7, CX + 12.2].map((wx) => `M${wx - 0.5},289.6h1v2.6h-1Z`).join("")} />
+            {/* rusticated base with three arched doors */}
+            <rect className="acc-stone" x={CX - 16} y="294.4" width="32" height="5.1" />
+            <path className="b-dark" d={[CX - 5.25, CX, CX + 5.25].map((wx) => `M${wx - 1.1},299.5v-3a1.1,1.1 0 0 1 2.2,0v3Z`).join("")} />
+            <rect className="b-win" opacity="0.6" x={CX - 0.8} y="297.2" width="1.6" height="2.3" />
+            {/* flagpole */}
+            <path className="b-line" opacity="0.7" d={`M${CX},272.6V264`} />
 
             {/* a few lit windows */}
-            <rect className="b-win" x="196.5" y="292.6" width="1.1" height="2.4" />
-            <rect className="b-win" x="268.4" y="288.8" width="1.1" height="2.2" />
-            <rect className="b-win" x="277.9" y="296.4" width="1.1" height="2.4" />
+            <rect className="b-win" x="194.9" y="287.1" width="1" height="2.4" />
+            <rect className="b-win" x="262.9" y="283" width="1" height="2" />
+            <rect className="b-win" x="275.3" y="291.1" width="1" height="2.4" />
         </g>
     );
 }

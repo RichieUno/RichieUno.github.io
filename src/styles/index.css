@@ -254,7 +254,7 @@ a:hover {
     fill: transparent;
 }
 
-.region > :not(.region-hit):not(.region-label) {
+.region > :not(.region-hit):not(.region-label):not(.laser) {
     transition: filter 0.4s ease;
 }
 
@@ -267,8 +267,8 @@ a:hover {
     pointer-events: none;
 }
 
-.region:hover > :not(.region-hit):not(.region-label),
-.region:focus-visible > :not(.region-hit):not(.region-label) {
+.region:hover > :not(.region-hit):not(.region-label):not(.laser),
+.region:focus-visible > :not(.region-hit):not(.region-label):not(.laser) {
     filter: brightness(1.7) drop-shadow(0 0 3px rgba(170, 200, 255, 0.4));
 }
 
@@ -277,11 +277,111 @@ a:hover {
     opacity: 0.85;
 }
 
+/* Stuttgart: TRUMPF laser on hover — shoots up, flickers slightly, fades when the cursor leaves */
+.laser {
+    pointer-events: none;
+}
+
+.laser line {
+    fill: none;
+    stroke: url(#laserFade);
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition:
+        stroke-dashoffset 0.25s ease-in,
+        opacity 0.5s ease;
+}
+
+.laser-beam {
+    stroke-width: 0.7;
+}
+
+.laser-glow {
+    stroke-width: 3.5;
+    filter: blur(1.2px);
+}
+
+.laser-spark {
+    fill: #b8ffd0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.region:hover .laser line,
+.region:focus-visible .laser line {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+        stroke-dashoffset 0.35s cubic-bezier(0.2, 0.7, 0.3, 1),
+        opacity 0.1s ease;
+}
+
+.region:hover .laser-glow,
+.region:focus-visible .laser-glow {
+    animation: laser-flicker 1.6s ease-in-out 0.35s infinite;
+}
+
+.region:hover .laser-spark,
+.region:focus-visible .laser-spark {
+    opacity: 1;
+    filter: drop-shadow(0 0 2px #3dff7e);
+}
+
+@keyframes laser-flicker {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .laser line,
+    .region:hover .laser line {
+        transition: opacity 0.3s ease;
+    }
+    .region:hover .laser-glow {
+        animation: none;
+    }
+}
+
 .region--link {
     cursor: pointer;
 }
 
 .region:focus {
+    outline: none;
+}
+
+/* ── robots: muted cartoon palette, brighten a little on hover ── */
+
+.landscape .rb-body { fill: #4d6595; }
+.landscape .rb-light { fill: #6e86b6; }
+.landscape .rb-dark { fill: #1f3160; }
+.landscape .rb-joint { fill: #2b3f70; }
+.landscape .rb-limb { fill: none; stroke: #4d6595; stroke-linecap: round; stroke-linejoin: round; }
+.landscape .rb-limb-dark { fill: none; stroke: #2b3f70; stroke-linecap: round; stroke-linejoin: round; }
+.landscape .rb-limb-accent { fill: none; stroke: #c8a24a; stroke-linecap: round; stroke-linejoin: round; }
+.landscape .rb-blue { fill: #3b67b8; }
+.landscape .rb-blue-light { fill: #5d88d4; }
+.landscape .rb-limb-blue { fill: none; stroke: #3b67b8; stroke-linecap: round; stroke-linejoin: round; }
+.landscape .rb-green { fill: #4f9a62; }
+.landscape .rb-led { fill: #9fdcff; }
+.landscape .rb-accent { fill: #c8a24a; }
+.landscape .rb-object { fill: #8a6f4e; }
+.landscape .rb-shadow { fill: #040916; opacity: 0.45; }
+.landscape .robot-hit { fill: transparent; }
+
+.robot {
+    cursor: pointer;
+    transition: filter 0.3s ease;
+}
+
+.robot:hover,
+.robot:focus-visible {
+    filter: brightness(1.45) drop-shadow(0 0 2px rgba(170, 200, 255, 0.45));
+}
+
+.robot:focus {
     outline: none;
 }
 

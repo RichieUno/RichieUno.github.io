@@ -7,6 +7,7 @@ import Cologne from "@/components/landmarks/Cologne";
 import Aachen from "@/components/landmarks/Aachen";
 import Korea from "@/components/landmarks/Korea";
 import SanFrancisco from "@/components/landmarks/SanFrancisco";
+import Robots from "@/components/robots";
 
 /*
  * Twilight panorama seen from slightly above, drawn in a 1600 x 480 box anchored to the
@@ -407,6 +408,11 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                         <stop offset="0.85" stopColor="#1b3060" stopOpacity="0.85" />
                         <stop offset="1" stopColor="#1b3060" stopOpacity="0" />
                     </linearGradient>
+                    <linearGradient id="laserFade" x1="0" y1="287" x2="0" y2="-30" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#7dffa8" />
+                        <stop offset="0.55" stopColor="#3dff7e" stopOpacity="0.85" />
+                        <stop offset="1" stopColor="#3dff7e" stopOpacity="0" />
+                    </linearGradient>
                     <linearGradient id="domeFade" x1="0" y1="92" x2="0" y2="166" gradientUnits="userSpaceOnUse">
                         <stop offset="0" stopColor="#2e4a7c" />
                         <stop offset="0.6" stopColor="#213a6a" />
@@ -545,6 +551,12 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                 </Region>
                 <Region id="stuttgart" hit={{ x: 400, y: 200, w: 230, h: 150 }} label={{ x: 520, y: 220 }}>
                     <Stuttgart />
+                    {/* hover: a green laser fires from the TRUMPF tower into the sky */}
+                    <g className="laser" aria-hidden="true">
+                        <line className="laser-glow" x1="571" y1="287" x2="561" y2="-30" pathLength="1" />
+                        <line className="laser-beam" x1="571" y1="287" x2="561" y2="-30" pathLength="1" />
+                        <circle className="laser-spark" cx="571" cy="287" r="1.6" />
+                    </g>
                 </Region>
                 <Region id="cologne" hit={{ x: 630, y: 190, w: 230, h: 190 }} label={{ x: 750, y: 196 }}>
                     <Cologne />
@@ -558,6 +570,9 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                 <Region id="sf" hit={{ x: 1210, y: 170, w: 390, h: 200 }} label={{ x: 1440, y: 190 }}>
                     <SanFrancisco />
                 </Region>
+
+                {/* ── little robots roaming the foreground (clickable) ── */}
+                {!focus && <Robots />}
             </svg>
         </div>
     );

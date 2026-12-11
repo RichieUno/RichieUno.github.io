@@ -10,7 +10,11 @@ export default function RobotDebug() {
     const x1 = (p.x1 ?? p.x!) + 25;
     const box = `${x0} ${p.y - 45} ${x1 - x0} 60`;
     return (
-        <svg className="landscape debug-robot" viewBox={box} style={{ background: "#0b1530", width: "100vw", height: "100vh" }}>
+        <svg
+            className="landscape debug-robot"
+            viewBox={box}
+            style={{ background: "#0b1530", width: "100vw", height: "100vh" }}
+        >
             <rect x={x0} y={p.y} width={x1 - x0} height="20" fill="#101f42" />
             <Robots only={id} />
         </svg>

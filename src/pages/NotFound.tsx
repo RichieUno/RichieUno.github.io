@@ -7,7 +7,9 @@ export default function NotFound() {
             <Stars />
             <div className="page-content">
                 <h1>Lost at sea</h1>
-                <p className="muted">This page doesn't exist. <Link to="/">Back to shore</Link></p>
+                <p className="muted">
+                    This page doesn't exist. <Link to="/">Back to shore</Link>
+                </p>
             </div>
         </main>
     );

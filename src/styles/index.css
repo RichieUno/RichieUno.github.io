@@ -129,6 +129,15 @@ a:hover {
     letter-spacing: 0.01em;
 }
 
+.intro .intro-about .intro-cta {
+    margin-top: 16px;
+}
+
+.intro-cta a {
+    color: var(--ink);
+    font-weight: 400;
+}
+
 /* ── landscape ── */
 
 /* the landing page stacks intro and landscape: the landscape sits at the bottom of the screen,
@@ -496,6 +505,10 @@ a:hover {
     max-width: 960px;
 }
 
+.page-content--full {
+    max-width: 1200px;
+}
+
 .page-content h1 {
     margin: 0 0 8px;
     font-size: 2.2rem;
@@ -540,6 +553,160 @@ a:hover {
 
 .stations p {
     margin: 0;
+}
+
+.station-years {
+    margin-left: 10px;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--ink-muted);
+}
+
+.station-projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    font-size: 0.92rem;
+}
+
+.station-projects li::before {
+    content: none;
+}
+
+.stations .station-projects li {
+    margin: 0;
+}
+
+.cv-pdf-title {
+    margin: 56px 0 4px;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+/* projects overview: full-width highlights, then a grid of all projects */
+
+.highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    margin: 44px 0 72px;
+}
+
+.highlight {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.highlight--flip .highlight-media {
+    order: 2;
+}
+
+.highlight-media {
+    display: grid;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.highlight-media img,
+.highlight-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.media-soon {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.highlight-text h2 {
+    margin: 0 0 12px;
+    font-size: 1.7rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+}
+
+.highlight-text p {
+    line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+    .highlight {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .highlight--flip .highlight-media {
+        order: 0;
+    }
+}
+
+.all-projects-title {
+    margin: 0 0 18px;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(143, 178, 230, 0.04);
+    text-decoration: none;
+    color: var(--ink);
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.project-card:hover {
+    background: rgba(143, 178, 230, 0.1);
+    border-color: #4a6ea8;
+}
+
+.project-card .project-kicker {
+    margin: 0;
+}
+
+.project-card-title {
+    font-size: 1.1rem;
+}
+
+.project-card .muted {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.stations .station-role {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-weight: 300;
 }
 
 /* project pages (opened from the robots) */

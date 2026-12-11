@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Landscape from "@/components/Landscape";
 import Stars from "@/components/Stars";
 import { profile } from "@/data/profile";
@@ -14,6 +15,9 @@ export default function Home() {
                     {profile.about.map((para) => (
                         <p key={para}>{para}</p>
                     ))}
+                    <p className="intro-cta">
+                        <Link to="/projects">Check out my projects →</Link>
+                    </p>
                 </div>
             </section>
             <Landscape />

@@ -1,126 +1,421 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-
-@plugin "@tailwindcss/typography";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme {
-  --text-plus: 1.4rem; 
-}
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+    --sky-0: #03061a;
+    --sky-1: #08133a;
+    --sky-2: #14295e;
+    --sky-3: #2c4c88;
+    --sky-4: #5b7fb9;
+    --ink: #e6eeff;
+    --ink-muted: #9fb3d9;
+    --line: rgba(173, 199, 240, 0.35);
+    --silhouette-far: #142a55;
+    --silhouette: #0c1836;
+    --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
 }
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+* {
+    box-sizing: border-box;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+html,
+body,
+#root {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--sky-0);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--ink);
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line);
+}
+
+a:hover {
+    text-decoration-color: var(--ink);
+}
+
+/* ── sky ── */
+
+.sky {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        var(--sky-0) 0%,
+        var(--sky-1) 30%,
+        var(--sky-2) 58%,
+        var(--sky-3) 82%,
+        var(--sky-4) 100%
+    );
+}
+
+.page.sky {
+    background: linear-gradient(to bottom, var(--sky-0) 0%, var(--sky-1) 55%, var(--sky-2) 100%);
+    background-attachment: fixed;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: #dfe8ff;
+}
+
+.twinkle {
+    animation: twinkle 5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 0.15; }
+}
+
+/* ── landing ── */
+
+.intro {
+    position: relative;
+    z-index: 1;
+    padding: 22vh 16px 0;
+    text-align: center;
+}
+
+.avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    opacity: 0.85;
+    filter: saturate(0.75);
+}
+
+.intro h1 {
+    margin: 18px 0 8px;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}
+
+.intro p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+    font-weight: 300;
+    letter-spacing: 0.03em;
+}
+
+/* ── landscape ── */
+
+.landscape-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.landscape-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+.landscape {
+    display: block;
+    width: 100%;
+    min-width: 1100px; /* on phones: swipe along the river instead of shrinking it */
+    height: auto;
+}
+
+.landscape .far {
+    fill: var(--silhouette-far);
+}
+
+.landscape .near,
+.landscape .building {
+    fill: var(--silhouette);
+}
+
+.landscape .far,
+.landscape .near,
+.landscape .building {
+    stroke: var(--line);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+}
+
+.landscape .near {
+    stroke: none;
+}
+
+.landscape .snow,
+.landscape .detail {
+    fill: none;
+    stroke: rgba(210, 225, 250, 0.45);
+    stroke-width: 0.8;
+}
+
+.landscape .window {
+    fill: rgba(255, 220, 160, 0.35);
+}
+
+.landscape .lake {
+    fill: #496ea8;
+    opacity: 0.8;
+}
+
+.landscape .river {
+    fill: none;
+    stroke: url(#water);
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+
+.landscape .wave {
+    stroke: rgba(200, 220, 250, 0.18);
+    stroke-width: 0.8;
+}
+
+.landscape .sign {
+    font: 600 3.4px var(--font);
+    letter-spacing: 0.1px;
+    fill: rgba(200, 220, 250, 0.55);
+}
+
+.landscape .bayer circle {
+    fill: none;
+    stroke: #d6e6ff;
+    stroke-width: 1;
+}
+
+.landscape .bayer text {
+    font: 700 4.6px var(--font);
+    letter-spacing: 0.25px;
+    fill: #d6e6ff;
+}
+
+.landscape .bridge {
+    stroke: #b4593f;
+    fill: #b4593f;
+    stroke-width: 0.9;
+    opacity: 0.85;
+}
+
+.landscape .palm {
+    fill: none;
+    stroke: var(--silhouette);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+/* hover: regions light up softly and show their name */
+
+.region-hit {
+    fill: transparent;
+}
+
+.region > :not(.region-hit):not(.region-label) {
+    transition: filter 0.4s ease;
+}
+
+.region-label {
+    font: 300 11px var(--font);
+    letter-spacing: 1.5px;
+    fill: var(--ink);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.region:hover > :not(.region-hit):not(.region-label),
+.region:focus-visible > :not(.region-hit):not(.region-label) {
+    filter: brightness(1.7) drop-shadow(0 0 3px rgba(170, 200, 255, 0.4));
+}
+
+.region:hover .region-label,
+.region:focus-visible .region-label {
+    opacity: 0.85;
+}
+
+.region--link {
+    cursor: pointer;
+}
+
+.region:focus {
+    outline: none;
+}
+
+/* ── menu ── */
+
+.menu {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.menu-button {
+    display: grid;
+    gap: 5px;
+    place-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: rgba(5, 10, 30, 0.35);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+}
+
+.menu-button span {
+    display: block;
+    width: 16px;
+    height: 1px;
+    background: var(--ink);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-button.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-button.is-open span:nth-child(2) { opacity: 0; }
+.menu-button.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.menu-panel {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(6, 12, 34, 0.8);
+    backdrop-filter: blur(10px);
+    animation: drop 0.18s ease-out;
+}
+
+.menu-panel a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+}
+
+.menu-panel a:hover,
+.menu-panel a.active {
+    color: var(--ink);
+    background: rgba(143, 178, 230, 0.1);
+}
+
+.menu-panel hr {
+    width: 100%;
+    margin: 6px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+@keyframes drop {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ── subpages ── */
+
+.page-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 110px 16px 80px;
+}
+
+.page-content--wide {
+    max-width: 960px;
+}
+
+.page-content h1 {
+    margin: 0 0 8px;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}
+
+.muted {
+    color: var(--ink-muted);
+    font-weight: 300;
+}
+
+.stations {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0 0 0 22px;
+    border-left: 2px solid #4a6ea8;
+}
+
+.stations li {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.stations li::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sky-1);
+    border: 2px solid #7194cc;
+}
+
+.stations h2 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+.stations p {
+    margin: 0;
+}
+
+.cv-frame {
+    width: 100%;
+    height: 80vh;
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+@media (max-width: 640px) {
+    .intro {
+        padding-top: 18vh;
+    }
+    .menu {
+        top: 14px;
+        right: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .twinkle,
+    .menu-panel {
+        animation: none;
+    }
 }

@@ -199,6 +199,7 @@ a:hover {
  * Shared building palette. Landmarks seen slightly from above, lit by the afterglow
  * in the west (right): roofs catch the most light, left-facing sides are in shade.
  */
+.landscape .forest path { fill: #14274f; opacity: 0.85; }
 .landscape .b-wall { fill: #1a2f5a; }
 .landscape .b-roof { fill: #2a4475; }
 .landscape .b-shade { fill: #111f42; }

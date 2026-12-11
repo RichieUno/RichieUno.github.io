@@ -281,6 +281,55 @@ const LIGHTS = CLUSTERS.flatMap(([id, cx, cy, rx, ry, n]) =>
     }),
 );
 
+// Distant forest between the Alps and the sea: patches of tiny crowns hugging the rolling horizon.
+// [x0, x1, depth below the horizon line, conifer share] — conifers (Black Forest) towards the Alps.
+const FOREST_PATCHES: [number, number, number, number][] = [
+    [360, 450, 2, 0.9],
+    [395, 500, 12, 0.85],
+    [440, 540, 26, 0.75],
+    [490, 600, 4, 0.6],
+    [530, 625, 16, 0.5],
+    [585, 680, 36, 0.4],
+    [610, 715, 6, 0.35],
+    [660, 760, 20, 0.25],
+    [705, 800, 3, 0.15],
+    [745, 840, 14, 0.1],
+    [790, 862, 30, 0.05],
+    [820, 868, 5, 0.05],
+];
+
+function forestPatch([x0, x1, d0, conifer]: [number, number, number, number], rand: () => number) {
+    const depth = d0 * 1.5 + 14; // pulled towards the viewer
+    const r = 1.9 + depth * 0.05; // crowns grow slightly towards the viewer
+    const thick = 5 + depth * 0.3;
+    const top = (x: number) => H - hillHeight(x) + depth;
+    // edges thin out: crowns get lower near both ends of a patch
+    const taper = (x: number) => Math.sin(Math.PI * Math.min(Math.max((x - x0) / (x1 - x0), 0), 1)) ** 0.6;
+    let x = x0;
+    let d = `M${f1(x)},${f1(top(x) + thick * 0.5)}`;
+    while (x < x1) {
+        const w = r * (1.4 + rand() * 0.9);
+        const nx = Math.min(x + w, x1);
+        const lift = (0.7 + rand() * 0.6) * taper((x + nx) / 2);
+        const by = top(nx) + thick * 0.5 * (1 - taper(nx));
+        if (rand() < conifer) {
+            d += ` L${f1((x + nx) / 2)},${f1(top((x + nx) / 2) - r * 2.1 * lift)} L${f1(nx)},${f1(by)}`;
+        } else {
+            const ry = Math.max(r * 1.3 * lift, 0.2);
+            d += ` A${f1((nx - x) / 2)},${f1(ry)} 0 0 1 ${f1(nx)},${f1(by)}`;
+        }
+        x = nx;
+    }
+    // soft, slightly wavy underside back to the start
+    for (let bx = x1; bx >= x0; bx -= 8) {
+        d += ` L${f1(bx)},${f1(top(bx) + thick * (0.55 + 0.45 * taper(bx)) + Math.sin(bx / 9) * 0.8)}`;
+    }
+    return d + " Z";
+}
+
+const forestRand = rng(23);
+const FOREST = FOREST_PATCHES.map((p) => forestPatch(p, forestRand));
+
 function Region({
     id,
     hit,
@@ -358,6 +407,12 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                         <stop offset="0.85" stopColor="#1b3060" stopOpacity="0.85" />
                         <stop offset="1" stopColor="#1b3060" stopOpacity="0" />
                     </linearGradient>
+                    <linearGradient id="domeFade" x1="0" y1="92" x2="0" y2="166" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stopColor="#2e4a7c" />
+                        <stop offset="0.6" stopColor="#213a6a" />
+                        <stop offset="0.85" stopColor="#1c3262" stopOpacity="0.85" />
+                        <stop offset="1" stopColor="#1c3262" stopOpacity="0" />
+                    </linearGradient>
                     <linearGradient id="foothillFade" x1="0" y1="180" x2="0" y2="262" gradientUnits="userSpaceOnUse">
                         <stop offset="0" stopColor="#1b3060" />
                         <stop offset="0.6" stopColor="#1b3060" stopOpacity="0.6" />
@@ -392,6 +447,12 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                     fill="url(#foothillFade)"
                     d="M-10,196 Q60,176 140,198 Q220,182 300,204 Q370,198 470,240 Q500,256 520,262 L-10,262 Z"
                 />
+                {/* distant forest along the horizon, between the Alps and the sea */}
+                <g className="forest">
+                    {FOREST.map((d, i) => (
+                        <path key={i} d={d} />
+                    ))}
+                </g>
                 {/* Swabian hills around Stuttgart */}
                 <path
                     transform={shift("stuttgart")}
@@ -459,6 +520,23 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                         <polyline points="200,76 214,58 229,77" />
                         <polyline points="265,89 272,84 280,90" />
                     </g>
+                </g>
+
+                {/* ── Sierra Nevada behind Stanford: Half Dome, sheer face to the west, rounded back to the east ── */}
+                <g>
+                    <path
+                        fill="url(#domeFade)"
+                        opacity="0.75"
+                        d="M1452,166 L1466,150 L1480,146 L1492,136 L1504,140 L1520,130 L1540,138 L1556,128 L1580,136 L1610,128 L1610,166 Z"
+                    />
+                    <path
+                        fill="url(#domeFade)"
+                        d="M1470,166 L1488,148 L1500,143 L1510,138 L1513,104 C1513.5,99 1516,95.5 1520,94 C1530,90.5 1546,92 1556,99 C1568,107 1576,120 1584,130 L1598,140 L1610,144 L1610,166 Z"
+                    />
+                    {/* granite: the shadowed cliff and a few vertical streaks on it */}
+                    <path fill="#152a55" opacity="0.6" d="M1510,138 L1513,104 C1513.5,99 1516,95.5 1520,94 L1519,112 L1516,140 Z" />
+                    <path className="snow" opacity="0.5" d="M1513.5,101 C1514,97 1516.5,95 1520,94 C1530,90.5 1546,92 1556,99 C1564,104.5 1570,112 1576,120" />
+                    <path className="snow" opacity="0.25" d="M1515.5,100 V124 M1517.6,97 V116" />
                 </g>
 
                 {/* ── landmarks ── */}

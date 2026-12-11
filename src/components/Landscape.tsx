@@ -11,7 +11,7 @@ import SanFrancisco from "@/components/landmarks/SanFrancisco";
 /*
  * Twilight panorama seen from slightly above, drawn in a 1600 x 480 box anchored to the
  * bottom of the screen. The horizon sits high (y = 150) so most landmarks stand on the
- * ground plane rather than against the sky; only the Alps rise above it.
+ * ground plane rather than against the sky.
  *
  * Left → right: Switzerland · Stuttgart · Cologne/Leverkusen · Aachen · Atlantic · San Francisco
  */
@@ -115,20 +115,70 @@ function ribbon(segs: Seg[], halfWidth: (s: number) => number) {
 }
 
 function centerline(segs: Seg[], dy = 0) {
-    return "M" + sample(segs).map((p) => `${f1(p.x)},${f1(p.y + dy)}`).join(" L");
+    return (
+        "M" +
+        sample(segs)
+            .map((p) => `${f1(p.x)},${f1(p.y + dy)}`)
+            .join(" L")
+    );
 }
 
 // The Rhine, from the end of Lake Zurich to the Atlantic (scene coordinates).
 const RHINE: Seg[] = [
-    [[57, 322], [100, 338], [160, 346], [220, 342]],
-    [[220, 342], [262, 338], [292, 326], [325, 330]],
-    [[325, 330], [358, 334], [390, 370], [455, 370]],
-    [[455, 370], [505, 370], [530, 350], [575, 350]],
-    [[575, 350], [600, 348], [625, 336], [680, 336]],
-    [[680, 336], [735, 336], [770, 332], [820, 340]],
-    [[820, 340], [860, 346], [866, 358], [912, 358]],
-    [[912, 358], [956, 358], [1000, 364], [1050, 360]],
-    [[1050, 360], [1084, 357], [1110, 350], [1129, 343]],
+    [
+        [57, 322],
+        [100, 338],
+        [160, 346],
+        [220, 342],
+    ],
+    [
+        [220, 342],
+        [262, 338],
+        [292, 326],
+        [325, 330],
+    ],
+    [
+        [325, 330],
+        [358, 334],
+        [390, 370],
+        [455, 370],
+    ],
+    [
+        [455, 370],
+        [505, 370],
+        [530, 350],
+        [575, 350],
+    ],
+    [
+        [575, 350],
+        [600, 348],
+        [625, 336],
+        [680, 336],
+    ],
+    [
+        [680, 336],
+        [735, 336],
+        [770, 332],
+        [820, 340],
+    ],
+    [
+        [820, 340],
+        [860, 346],
+        [866, 358],
+        [912, 358],
+    ],
+    [
+        [912, 358],
+        [956, 358],
+        [1000, 364],
+        [1050, 360],
+    ],
+    [
+        [1050, 360],
+        [1084, 357],
+        [1110, 350],
+        [1129, 343],
+    ],
 ];
 const rhineWidth = (s: number) => 1.1 + 2.9 * s ** 1.25;
 const RIVER = ribbon(RHINE, rhineWidth);
@@ -138,17 +188,37 @@ const SHIMMER = centerline(RHINE, -0.6);
 const TRIBUTARIES = [
     ribbon(
         [
-            [[520, 480], [530, 440], [500, 420], [528, 396]],
-            [[528, 396], [552, 376], [548, 362], [566, 352]],
+            [
+                [520, 480],
+                [530, 440],
+                [500, 420],
+                [528, 396],
+            ],
+            [
+                [528, 396],
+                [552, 376],
+                [548, 362],
+                [566, 352],
+            ],
         ],
-        (s) => 1.4 - 0.7 * s
+        (s) => 1.4 - 0.7 * s,
     ),
     ribbon(
         [
-            [[812, 480], [826, 450], [796, 428], [818, 404]],
-            [[818, 404], [834, 382], [826, 362], [838, 346]],
+            [
+                [812, 480],
+                [826, 450],
+                [796, 428],
+                [818, 404],
+            ],
+            [
+                [818, 404],
+                [834, 382],
+                [826, 362],
+                [838, 346],
+            ],
         ],
-        (s) => 1.1 - 0.55 * s
+        (s) => 1.1 - 0.55 * s,
     ),
 ];
 
@@ -165,7 +235,17 @@ const BRIDGES = [128, 712, 990].map((x) => {
 const BARGES = [520, 880].map((x) => rhineAt(x));
 
 // Lake Zurich (Zurich's home coordinates): narrow at the mountains, widest near the city.
-const LAKE = ribbon([[[250, 204], [170, 240], [110, 280], [86, 334]]], (s) => 1.5 + 9.5 * Math.sin(Math.PI * s ** 1.5));
+const LAKE = ribbon(
+    [
+        [
+            [250, 204],
+            [170, 240],
+            [110, 280],
+            [86, 334],
+        ],
+    ],
+    (s) => 1.5 + 9.5 * Math.sin(Math.PI * s ** 1.5),
+);
 
 // Tiny deterministic RNG so the city lights don't jump between renders.
 function rng(seed: number) {
@@ -198,7 +278,7 @@ const LIGHTS = CLUSTERS.flatMap(([id, cx, cy, rx, ry, n]) =>
             r: 0.5 + rand() * 0.6,
             o: 0.25 + rand() * 0.5,
         };
-    })
+    }),
 );
 
 function Region({
@@ -272,9 +352,11 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                         <stop offset="0.25" stopColor="#253f72" />
                         <stop offset="1" stopColor="#081227" />
                     </linearGradient>
-                    <linearGradient id="alps" x1="0" y1="60" x2="0" y2="250" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="alpsFade" x1="0" y1="58" x2="0" y2="166" gradientUnits="userSpaceOnUse">
                         <stop offset="0" stopColor="#2c4677" />
-                        <stop offset="1" stopColor="#15274f" />
+                        <stop offset="0.6" stopColor="#1f3666" />
+                        <stop offset="0.85" stopColor="#1b3060" stopOpacity="0.85" />
+                        <stop offset="1" stopColor="#1b3060" stopOpacity="0" />
                     </linearGradient>
                     <linearGradient id="foothillFade" x1="0" y1="180" x2="0" y2="262" gradientUnits="userSpaceOnUse">
                         <stop offset="0" stopColor="#1b3060" />
@@ -303,18 +385,6 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                 <rect x="0" y="0" width={W} height={H} fill="url(#horizonGlow)" />
                 <ellipse cx="1220" cy={H} rx="560" ry="130" fill="url(#afterglow)" />
 
-                {/* ── the Alps: the only thing rising above the horizon ── */}
-                <path
-                    fill="url(#alps)"
-                    d="M-10,250 L-10,122 L30,98 L58,112 L96,66 L122,92 L150,80 L178,104 L214,58 L246,96 L272,84 L300,108 L332,96 L372,140 L420,190 L440,250 Z"
-                />
-                <g className="snow">
-                    <polyline points="84,82 96,66 110,80" />
-                    <polyline points="143,86 150,80 158,87" />
-                    <polyline points="200,76 214,58 229,77" />
-                    <polyline points="265,89 272,84 280,90" />
-                </g>
-
                 {/* ── ground ── */}
                 <path fill="url(#ground)" d={GROUND} />
                 {/* Alpine foothills in front of the mountains */}
@@ -323,7 +393,11 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                     d="M-10,196 Q60,176 140,198 Q220,182 300,204 Q370,198 470,240 Q500,256 520,262 L-10,262 Z"
                 />
                 {/* Swabian hills around Stuttgart */}
-                <path transform={shift("stuttgart")} fill="url(#hillFade)" d="M410,324 Q450,272 510,292 Q560,268 650,324 Z" />
+                <path
+                    transform={shift("stuttgart")}
+                    fill="url(#hillFade)"
+                    d="M410,324 Q450,272 510,292 Q560,268 650,324 Z"
+                />
 
                 {/* ── the Atlantic, widening towards the viewer ── */}
                 <path
@@ -331,7 +405,14 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
                     d={`M880,${H} L1450,${H} C1430,176 1396,210 1402,258 C1406,296 1382,330 1396,370 C1408,410 1420,450 1430,${VH} L1060,${VH} C1092,430 1124,390 1128,344 C1132,300 1110,262 1072,244 C1020,222 930,188 880,${H} Z`}
                 />
                 {[160, 192, 214, 240, 280, 330, 390, 450].map((y, i) => (
-                    <line key={y} className="wave" x1={[940, 1000, 1060, 1110, 1130, 1140, 1150, 1160][i]} x2={1340 - i * 2} y1={y} y2={y} />
+                    <line
+                        key={y}
+                        className="wave"
+                        x1={[940, 1000, 1060, 1110, 1130, 1140, 1150, 1160][i]}
+                        x2={1340 - i * 2}
+                        y1={y}
+                        y2={y}
+                    />
                 ))}
 
                 {/* ── Lake Zurich, running from the mountains towards the viewer ── */}
@@ -365,6 +446,20 @@ export default function Landscape({ focus }: { focus?: PlaceId }) {
 
                 {/* haze over everything near the horizon */}
                 <path d={GROUND} fill="url(#haze)" pointerEvents="none" />
+
+                {/* ── the Alps: standing on the ground right behind Lake Zurich, base fading into the foothills ── */}
+                <g transform="translate(0 50)">
+                    <path
+                        fill="url(#alpsFade)"
+                        d="M-10,170 L-10,122 L30,98 L58,112 L96,66 L122,92 L150,80 L178,104 L214,58 L246,96 L272,84 L300,108 L332,96 L372,140 L410,170 Z"
+                    />
+                    <g className="snow">
+                        <polyline points="84,82 96,66 110,80" />
+                        <polyline points="143,86 150,80 158,87" />
+                        <polyline points="200,76 214,58 229,77" />
+                        <polyline points="265,89 272,84 280,90" />
+                    </g>
+                </g>
 
                 {/* ── landmarks ── */}
                 <Region id="zurich" hit={{ x: 0, y: 50, w: 400, h: 310 }} label={{ x: 230, y: 250 }}>

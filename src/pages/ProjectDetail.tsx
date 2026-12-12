@@ -19,7 +19,9 @@ function Section({ s }: { s: ProjectSection }) {
             {s.figure && <MediaRow media={s.figure} className="project-figure" />}
             {s.kicker && <p className="project-kicker">{s.kicker}</p>}
             <h2>{s.title}</h2>
-            {s.description && <p>{s.description}</p>}
+            {s.description?.split("\n\n").map((para) => (
+                <p key={para}>{para}</p>
+            ))}
             {s.media && <MediaRow media={s.media} className="project-gallery" />}
             {s.links && (
                 <p className="project-links">

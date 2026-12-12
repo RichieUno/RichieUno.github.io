@@ -27,7 +27,9 @@ export default function Projects() {
                             <div className="highlight-text">
                                 <p className="project-kicker">{h.kicker}</p>
                                 <h2>{h.title}</h2>
-                                <p>{h.text}</p>
+                                {h.text.split("\n\n").map((para) => (
+                                    <p key={para}>{para}</p>
+                                ))}
                                 <p>
                                     <Link to={projectHref(h.project, h.section)}>Read more →</Link>
                                 </p>

@@ -90,6 +90,12 @@ const RWR_FIGURE: Media[] = [
     },
 ];
 
+// Sight over Site: the paper's abstract (paragraphs separated by a blank line)
+const SOS_ABSTRACT = [
+    "Autonomous inspection is a central problem in robotics, with applications ranging from industrial monitoring to search-and-rescue. Traditionally, inspection has often been reduced to navigation tasks, where the objective is to reach a predefined location while avoiding obstacles. However, this formulation captures only part of the real inspection problem. In real-world environments, the inspection targets may become visible well before their exact coordinates are reached, making further movement both redundant and inefficient.",
+    "What matters more for inspection is not simply arriving at the target’s position, but positioning the robot at a viewpoint from which the target becomes observable. In this work, we revisit inspection from a perception-aware perspective. We propose an end-to-end reinforcement learning framework that explicitly incorporates target visibility as the primary objective, enabling the robot to find the shortest trajectory that guarantees visual contact with the target without relying on a map. The learned policy leverages both perceptual and proprioceptive sensing and is trained entirely in simulation, before being deployed to a real-world robot. We further develop an algorithm to compute ground-truth shortest inspection paths, which provides a reference for evaluation. Through extensive experiments, we show that our method outperforms existing classical and learning-based navigation approaches, yielding more efficient inspection trajectories in both simulated and real-world settings.",
+].join("\n\n");
+
 // Sight over Site: our inspection policy deployed on Spot (hardware runs only)
 const SOS_VIDEO: Media = {
     kind: "video",
@@ -98,6 +104,9 @@ const SOS_VIDEO: Media = {
     aspect: 852 / 480,
     alt: "Our inspection policy deployed on Boston Dynamics Spot",
 };
+
+const G1_TEXT =
+    "How can we learn natural-looking humanoid locomotion on rough terrain? A usual approach is to use human motion priors. This is challenging on rough terrain, as the motion changes with the terrain. This project explored how a combination of motion priors and their corresponding terrain information can be used to learn natural-looking humanoid locomotion with Reinforcement Learning. For this, the Adversarial Motion Priors (AMP) algorithm was extended to include terrain information.";
 
 // G1 locomotion: following one robot over stairs, and an overview of 100 robots training in parallel
 const G1_FOLLOW: Media = {
@@ -132,8 +141,7 @@ export const projects: Project[] = [
                 id: "paper",
                 kicker: "Publication · ICRA 2026",
                 title: "Sight Over Site: Perception-Aware Reinforcement Learning for Efficient Robotic Inspection",
-                description:
-                    "Perception-aware reinforcement learning for efficient robotic inspection: instead of driving to a goal point, the robot learns to get the target into sight — trained in simulation and deployed on Spot.",
+                description: SOS_ABSTRACT,
                 figure: [
                     {
                         kind: "image",
@@ -159,8 +167,7 @@ export const projects: Project[] = [
                 id: "g1",
                 kicker: "Locomotion · ETH Zurich",
                 title: "Humanoid locomotion with the Unitree G1",
-                description:
-                    "Learning humanoid locomotion for the Unitree G1 with reinforcement learning in simulation.",
+                description: G1_TEXT,
                 figure: [G1_FOLLOW],
                 media: [G1_OVERVIEW],
             },
@@ -175,7 +182,7 @@ export const projects: Project[] = [
                 kicker: "Project class · ETH Zurich",
                 title: "Real World Robotics – a hands-on project class",
                 description:
-                    "One diverse team, one semester. Goal: build an anthropomorphic, dexterous robotic hand from scratch, teleoperate it and teach it how to sort cubes. The result: a 16-DOF robot hand with a wrist joint, tactile sensing, many sorted cubes and a lot of fun!",
+                    "The goal of this project was to build an anthropomorphic dexterous robotic hand from scratch in a small, diverse team over one semester. This included designing and manufacturing the hardware, e.g. the kinematics, fingers, joints and sensors. We chose a tendon-driven design and integrated force-sensing resistors (FSRs) into the fingertips for tactile sensing. After that, we implemented a teleoperation pipeline and trained an Imitation Learning policy for colour sorting. My focus in this project was mechanical engineering.",
                 figure: RWR_FIGURE,
                 media: [
                     {
@@ -268,7 +275,7 @@ export const highlights: Highlight[] = [
         project: "g1-locomotion",
         kicker: "Locomotion · ETH Zurich",
         title: "G1 locomotion",
-        text: "Learning humanoid locomotion for the Unitree G1 with reinforcement learning in simulation.",
+        text: "Learning natural-looking humanoid locomotion on rough terrain: Adversarial Motion Priors (AMP), extended with terrain information, for the Unitree G1.",
         media: [G1_FOLLOW],
     },
     {

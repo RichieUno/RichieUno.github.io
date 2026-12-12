@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import Stars from "@/components/Stars";
-import MediaView from "@/components/MediaView";
+import { MediaRow } from "@/components/MediaView";
 import { places } from "@/data/places";
 import { entries, highlights, projectHref } from "@/data/projects";
 
@@ -19,7 +19,7 @@ export default function Projects() {
                         <article key={h.title} className={`highlight${i % 2 ? " highlight--flip" : ""}`}>
                             <Link className="highlight-media" to={projectHref(h.project, h.section)} tabIndex={-1}>
                                 {h.media.length > 0 ? (
-                                    h.media.map((m) => <MediaView key={m.src} m={m} />)
+                                    <MediaRow media={h.media} />
                                 ) : (
                                     <div className="media-soon">Pictures and videos coming soon</div>
                                 )}

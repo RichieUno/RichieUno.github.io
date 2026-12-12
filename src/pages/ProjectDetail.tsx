@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import Stars from "@/components/Stars";
-import MediaView from "@/components/MediaView";
+import { MediaRow } from "@/components/MediaView";
 import { projects, type ProjectSection } from "@/data/projects";
 import NotFound from "@/pages/NotFound";
 
@@ -16,20 +16,11 @@ function Section({ s }: { s: ProjectSection }) {
     }
     return (
         <section id={s.id} className="project">
-            {s.media?.map((m) => (
-                <MediaView key={m.src} m={m} className="project-image" />
-            ))}
+            {s.figure && <MediaRow media={s.figure} className="project-figure" />}
             {s.kicker && <p className="project-kicker">{s.kicker}</p>}
             <h2>{s.title}</h2>
-            {s.authors && <p className="project-authors muted">{s.authors}</p>}
             {s.description && <p>{s.description}</p>}
-            {s.topics && (
-                <ul className="project-topics">
-                    {s.topics.map((t) => (
-                        <li key={t}>{t}</li>
-                    ))}
-                </ul>
-            )}
+            {s.media && <MediaRow media={s.media} className="project-gallery" />}
             {s.links && (
                 <p className="project-links">
                     {s.links.map((l) => (

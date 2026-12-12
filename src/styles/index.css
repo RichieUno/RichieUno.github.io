@@ -287,12 +287,71 @@ a:hover {
 }
 
 .region-label {
-    font: 300 11px var(--font);
-    letter-spacing: 1.5px;
-    fill: var(--ink);
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.3s ease;
     pointer-events: none;
+    overflow: visible;
+}
+
+/* the bubble sits at the bottom centre of its box and pops up a little on hover */
+.bubble-wrap {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.bubble {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    margin-bottom: 8px;
+    padding: 5px 12px 6px;
+    border: 1px solid rgba(170, 200, 255, 0.28);
+    border-radius: 10px;
+    background: rgba(8, 16, 42, 0.82);
+    font-family: var(--font);
+    white-space: nowrap;
+    transform: translateY(4px) scale(0.96);
+    transform-origin: 50% 100%;
+    transition: transform 0.3s ease;
+}
+
+/* little tail pointing down at the place */
+.bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    border-right: inherit;
+    border-bottom: inherit;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.bubble-place {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.bubble-role {
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    color: var(--ink);
+}
+
+.region:hover .bubble,
+.region:focus-visible .bubble {
+    transform: none;
 }
 
 .region:hover > :not(.region-hit):not(.region-label):not(.laser),
@@ -302,7 +361,7 @@ a:hover {
 
 .region:hover .region-label,
 .region:focus-visible .region-label {
-    opacity: 0.85;
+    opacity: 1;
 }
 
 /* Stuttgart: TRUMPF laser on hover — shoots up, flickers slightly, fades when the cursor leaves */
@@ -612,12 +671,31 @@ a:hover {
     text-decoration: none;
 }
 
-.highlight-media img,
-.highlight-media video {
+/* media side by side at equal height (flex weights = aspect ratios, set inline) */
+.media-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.media-row-item {
+    min-width: 0;
+}
+
+.media-row img,
+.media-row video {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 12px;
+}
+
+.project-figure {
+    margin-bottom: 20px;
+}
+
+.project-gallery {
+    margin-top: 22px;
 }
 
 .media-soon {
@@ -728,14 +806,6 @@ a:hover {
     line-height: 1.6;
 }
 
-.project-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    opacity: 0.92;
-}
 
 .project-kicker {
     margin: 0 0 6px;
@@ -745,27 +815,8 @@ a:hover {
     color: var(--ink-muted);
 }
 
-.project-authors {
-    margin: 0 0 12px;
-    font-size: 0.92rem;
-}
 
-.project-topics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    list-style: none;
-    margin: 14px 0 0;
-    padding: 0;
-}
 
-.project-topics li {
-    padding: 3px 10px;
-    font-size: 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--ink-muted);
-}
 
 .project-links {
     display: flex;

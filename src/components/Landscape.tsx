@@ -358,9 +358,27 @@ function Region({
             {/* invisible hover area */}
             <rect className="region-hit" x={hit.x} y={hit.y} width={hit.w} height={hit.h} />
             {children}
-            <text className="region-label" x={label.x} y={label.y} textAnchor="middle">
-                {place.label}
-            </text>
+            {/* hover bubble: place name + what I did there; its tip sits just below the label point.
+                Places drawn scaled (Korea) get the bubble scaled back to normal size. */}
+            <foreignObject
+                className="region-label"
+                x={label.x - 130}
+                y={label.y - 58}
+                width="260"
+                height="66"
+                transform={
+                    SCALE[id]
+                        ? `translate(${label.x} ${label.y}) scale(${1 / SCALE[id].s}) translate(${-label.x} ${-label.y})`
+                        : undefined
+                }
+            >
+                <div className="bubble-wrap">
+                    <div className="bubble">
+                        <span className="bubble-place">{place.label}</span>
+                        <span className="bubble-role">{place.role}</span>
+                    </div>
+                </div>
+            </foreignObject>
         </g>
     );
 }
